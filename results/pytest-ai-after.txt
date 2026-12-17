@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\Downloads\lab14-ai-qa\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Downloads\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests_ai/test_validators.py::test_valid_email_accepts_correct_addresses[user@example.com] PASSED [  9%]
+tests_ai/test_validators.py::test_valid_email_accepts_correct_addresses[a@b.co] PASSED [ 18%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[userexample.com] PASSED [ 27%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[user@@example.com] PASSED [ 36%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[user@example] PASSED [ 45%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[@example.com] PASSED [ 54%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[user@test.com] PASSED [ 63%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak PASSED [ 72%]
+tests_ai/test_validators.py::test_password_with_8_characters_and_letters_and_digits_is_strong PASSED [ 81%]
+tests_ai/test_validators.py::test_password_with_8_characters_but_without_digit_is_medium PASSED [ 90%]
+tests_ai/test_validators.py::test_password_with_8_characters_but_without_letter_is_medium PASSED [100%]
+
+============================= 11 passed in 0.06s ==============================
