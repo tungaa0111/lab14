@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v1.html (332ms)
+  ok 2 [chromium] › tests_pw\login.spec.ts:18:5 › AI CSS locator — demo-v2.html (235ms)
+  ok 3 [chromium] › tests_pw\login.spec.ts:24:5 › Semantic locator — demo-v2.html (247ms)
+  ok 4 [chromium] › tests_pw\login.spec.ts:28:5 › Semantic locator — demo-v1.html (258ms)
+
+  4 passed (2.5s)

@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:24:5 › Semantic locator — demo-v2.html (432ms)
+
+  1 passed (1.8s)
