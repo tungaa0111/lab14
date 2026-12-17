@@ -1,0 +1,87 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\Downloads\lab14-ai-qa\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Downloads\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 13 items
+
+tests_ai_code_only/test_validators_code_only.py::test_email_accepts_addresses_with_at_and_domain_dot[user@example.com] PASSED [  7%]
+tests_ai_code_only/test_validators_code_only.py::test_email_accepts_addresses_with_at_and_domain_dot[a@b.co] PASSED [ 15%]
+tests_ai_code_only/test_validators_code_only.py::test_email_accepts_addresses_with_at_and_domain_dot[name@sub.domain.org] PASSED [ 23%]
+tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[userexample.com] PASSED [ 30%]
+tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[user@@example.com] FAILED [ 38%]
+tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[@example.com] FAILED [ 46%]
+tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[user@example] FAILED [ 53%]
+tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[user@test.com] PASSED [ 61%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abc1234-weak] PASSED [ 69%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcdefgh-medium] PASSED [ 76%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[12345678-medium] PASSED [ 84%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abc12345-strong] PASSED [ 92%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[A1b2C3d4-strong] PASSED [100%]
+
+================================== FAILURES ===================================
+___________ test_email_rejects_invalid_addresses[user@@example.com] ___________
+
+email = 'user@@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",
+            "user@@example.com",
+            "@example.com",
+            "user@example",
+            "user@test.com",
+        ],
+    )
+    def test_email_rejects_invalid_addresses(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@@example.com')
+
+tests_ai_code_only\test_validators_code_only.py:29: AssertionError
+_____________ test_email_rejects_invalid_addresses[@example.com] ______________
+
+email = '@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",
+            "user@@example.com",
+            "@example.com",
+            "user@example",
+            "user@test.com",
+        ],
+    )
+    def test_email_rejects_invalid_addresses(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai_code_only\test_validators_code_only.py:29: AssertionError
+_____________ test_email_rejects_invalid_addresses[user@example] ______________
+
+email = 'user@example'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",
+            "user@@example.com",
+            "@example.com",
+            "user@example",
+            "user@test.com",
+        ],
+    )
+    def test_email_rejects_invalid_addresses(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@example')
+
+tests_ai_code_only\test_validators_code_only.py:29: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[user@@example.com]
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[@example.com]
+FAILED tests_ai_code_only/test_validators_code_only.py::test_email_rejects_invalid_addresses[user@example]
+======================== 3 failed, 10 passed in 0.10s =========================
