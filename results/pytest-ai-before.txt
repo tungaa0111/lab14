@@ -1,0 +1,85 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\Downloads\lab14-ai-qa\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Downloads\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests_ai/test_validators.py::test_valid_email_accepts_correct_addresses[user@example.com] PASSED [  9%]
+tests_ai/test_validators.py::test_valid_email_accepts_correct_addresses[a@b.co] PASSED [ 18%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[userexample.com] PASSED [ 27%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[user@@example.com] FAILED [ 36%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[user@example] FAILED [ 45%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[@example.com] FAILED [ 54%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[user@test.com] PASSED [ 63%]
+tests_ai/test_validators.py::test_password_shorter_than_8_is_weak PASSED [ 72%]
+tests_ai/test_validators.py::test_password_with_8_characters_and_letters_and_digits_is_strong PASSED [ 81%]
+tests_ai/test_validators.py::test_password_with_8_characters_but_without_digit_is_medium PASSED [ 90%]
+tests_ai/test_validators.py::test_password_with_8_characters_but_without_letter_is_medium PASSED [100%]
+
+================================== FAILURES ===================================
+______________ test_invalid_email_is_rejected[user@@example.com] ______________
+
+email = 'user@@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",
+            "user@@example.com",
+            "user@example",
+            "@example.com",
+            "user@test.com",
+        ],
+    )
+    def test_invalid_email_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@@example.com')
+
+tests_ai\test_validators.py:28: AssertionError
+________________ test_invalid_email_is_rejected[user@example] _________________
+
+email = 'user@example'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",
+            "user@@example.com",
+            "user@example",
+            "@example.com",
+            "user@test.com",
+        ],
+    )
+    def test_invalid_email_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@example')
+
+tests_ai\test_validators.py:28: AssertionError
+________________ test_invalid_email_is_rejected[@example.com] _________________
+
+email = '@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "userexample.com",
+            "user@@example.com",
+            "user@example",
+            "@example.com",
+            "user@test.com",
+        ],
+    )
+    def test_invalid_email_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai\test_validators.py:28: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai/test_validators.py::test_invalid_email_is_rejected[user@@example.com]
+FAILED tests_ai/test_validators.py::test_invalid_email_is_rejected[user@example]
+FAILED tests_ai/test_validators.py::test_invalid_email_is_rejected[@example.com]
+========================= 3 failed, 8 passed in 0.16s =========================
