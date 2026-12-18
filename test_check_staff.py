@@ -167,3 +167,29 @@ def test_k_anonymity_does_not_flag_repeated_group():
             firstname="Сүх", email="dorj@example.edu")
     )
     assert k_anonymity(rows) == []
+
+def test_completeness_placeholder_room_is_found():
+    found = check_completeness(rows_of(row(room="мэдээлэл байхгvй")))
+    assert any("C2 room" in reason for _, reason in found)
+
+
+def test_completeness_placeholder_ext_phone_is_found():
+    found = check_completeness(rows_of(row(ext_phone="-")))
+    assert any("C2 ext_phone" in reason for _, reason in found)
+
+
+def test_validity_does_not_double_count_placeholder_room():
+    found = check_validity(rows_of(row(room="мэдээлэл байхгvй")))
+    assert not any("room" in reason for _, reason in found)
+
+
+def test_validity_email_with_trailing_dot_is_found():
+    found = check_validity(rows_of(row(email="nomin.n@example.edu.")))
+    assert any("V2" in reason for _, reason in found)
+
+
+def test_consistency_accepts_oe_and_ue_cyrillic_letters():
+    found = check_consistency(
+        rows_of(row(lastname="Өлзий", firstname="Үүрцайх"))
+    )
+    assert not any("S2" in reason for _, reason in found)

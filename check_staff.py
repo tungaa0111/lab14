@@ -23,7 +23,7 @@ JOB_TITLES = {
 
 EDUCATIONS = {"Бакалавр", "Магистр", "Доктор"}
 
-PLACEHOLDERS = {"", "-", "0", "мэдээлэл байхгүй"}
+PLACEHOLDERS = {"", "-", "0", "мэдээлэл байхгүй", "мэдээлэл байхгvй"}
 
 
 def load(path):
@@ -78,9 +78,16 @@ def check_completeness(rows):
     found = []
 
     for n, r in rows:
+        # Заавал бөглөх талбаруудын хоосон болон орлуулагч утга.
         for field in REQUIRED:
             if missing(r[field]):
                 found.append((n, f"C1 {field} утга дутуу"))
+
+        # Optional талбар боловч орлуулагч утга бичсэн бол
+        # Completeness зөрчил гэж тооцно. Хоосон байж болно.
+        for field in ("room", "ext_phone"):
+            if r[field].strip() and missing(r[field]):
+                found.append((n, f"C2 {field} орлуулагч утгатай"))
 
     return found
 
@@ -96,7 +103,7 @@ def check_validity(rows):
         if not missing(r["email"]):
             email = r["email"]
             if email.count("@") != 1 or not re.fullmatch(
-                r"[^@\s]+@[^@\s]+\.[^@\s]+", email
+                r"[^@\s@]+@[^@\s@.]+(?:\.[^@\s@.]+)+", email
             ):
                 found.append((n, "V2 email формат буруу"))
 
@@ -132,7 +139,7 @@ def check_consistency(rows):
             if value != value.strip() or "  " in value:
                 found.append((n, f"S1 {field} илүү зайтай"))
 
-            if not re.fullmatch(r"[А-ЯЁа-яё-]+", value):
+            if not re.fullmatch(r"[А-ЯӨҮЁа-яөүё-]+", value):
                 found.append((n, f"S2 {field} кирилл бичлэгийн дүрэм зөрчсөн"))
 
         if not missing(r["job_title"]) and r["job_title"] not in JOB_TITLES:
